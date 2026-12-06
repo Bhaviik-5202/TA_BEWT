@@ -1,0 +1,189 @@
+JAVASCRIPT NOTES
+VAR, LET AND CONST
+==================
+
+1. VARIABLE KYA HOTA HAI?
+-------------------------
+Variable ek box ki tarah hota hai, jisme hum data store karte hain.
+
+Example:
+let name = "Bhavik";
+let age = 20;
+
+Yahan:
+name me "Bhavik" store hai.
+age me 20 store hai.
+
+
+2. var KYA HAI?
+---------------
+- var se variable banate hain.
+- Iska scope function ke andar hota hai.
+- Same naam ka variable dobara bana sakte hain.
+- Iski value change kar sakte hain.
+
+Example:
+var age = 20;
+var age = 21;
+age = 22;
+
+document.write(age);
+
+Output:
+22
+
+
+3. let KYA HAI?
+---------------
+- let se bhi variable banate hain.
+- let ka scope block { } ke andar hota hai.
+- Same block me same naam ka let dobara declare nahi kar sakte.
+- Iski value change kar sakte hain.
+
+Example:
+let marks = 70;
+marks = 85;
+
+document.write(marks);
+
+Output:
+85
+
+
+4. const KYA HAI?
+-----------------
+- const se aisa variable banate hain jise dobara value assign nahi kar sakte.
+- const ka scope block { } ke andar hota hai.
+- Declare karte waqt value dena zaroori hai.
+- Same block me same naam ka const dobara declare nahi kar sakte.
+
+Example:
+const city = "Rajkot";
+
+document.write(city);
+
+Output:
+Rajkot
+
+Note:
+const city = "Rajkot";
+city = "Ahmedabad";  // Error
+
+
+5. VAR, LET AUR CONST ME DIFFERENCE
+-----------------------------------
+Property          var          let          const
+--------------------------------------------------
+Scope             Function     Block        Block
+Value change      Yes          Yes          No
+Declare again     Yes          No*          No*
+Value required    No           No           Yes
+
+*Same scope/block me same naam se dobara declare nahi kar sakte.
+
+
+6. SCOPE KYA HOTA HAI?
+----------------------
+Scope ka matlab hai: variable ko program ke kis part me use kar sakte hain.
+
+A) Global Scope
+Variable function aur block ke bahar banaya ho.
+Use program ke kai parts me kar sakte hain (normal script me).
+
+Example:
+let name = "Bhavik";
+
+function show() {
+    document.write(name);
+}
+show();
+
+B) Function Scope
+var se function ke andar banaya variable, sirf us function ke andar use hota hai.
+
+Example:
+function show() {
+    var age = 20;
+    document.write(age);
+}
+show();
+
+C) Block Scope
+let aur const se { } ke andar banaya variable, usi block ke andar use hota hai.
+
+Example:
+{
+    let a = 10;
+    const b = 20;
+    document.write(a);
+    document.write(b);
+}
+
+
+7. IMPORTANT WORDS
+------------------
+Declaration:
+Variable banana.
+Example: let age;
+
+Initialization:
+Variable ko pehli value dena.
+Example: let age = 20;
+
+Redeclaration:
+Same scope me same naam ka variable dobara declare karna.
+
+Reassignment:
+Pehle se bane variable ki value change karna.
+Example:
+let age = 20;
+age = 21;
+
+Hoisting:
+JavaScript declarations ko code chalane se pehle process karta hai.
+var ko declaration se pehle access karne par undefined mil sakta hai.
+let aur const ko declaration se pehle access karne par error aata hai.
+
+TDZ (Temporal Dead Zone):
+let aur const ko declare karne se pehle access nahi kar sakte.
+Aisa karne par error aata hai.
+
+
+8. EK SIMPLE EXAMPLE
+--------------------
+var name = "Bhavik";
+let age = 20;
+const city = "Rajkot";
+
+name = "Rahul";   // Allowed
+age = 21;         // Allowed
+// city = "Surat"; // Error
+
+document.write("Name: " + name + "<br>");
+document.write("Age: " + age + "<br>");
+document.write("City: " + city);
+
+Output:
+Name: Rahul
+Age: 21
+City: Rajkot
+
+
+9. EXAM KE LIYE YAAD RAKHO
+--------------------------
+var   = Function Scope + value change allowed + redeclaration allowed
+
+let   = Block Scope + value change allowed + same-scope redeclaration not allowed
+
+const = Block Scope + value change not allowed + value dena compulsory
+
+Easy trick:
+var   -> Change bhi, dobara declare bhi.
+let   -> Change kar sakte ho, dobara declare nahi.
+const -> Value change nahi kar sakte.
+
+10. CONCLUSION
+--------------
+var, let aur const JavaScript me variables banane ke liye use hote hain.
+Inme main difference scope, redeclaration aur reassignment ka hai.
+Modern JavaScript me generally let aur const use karna better hai.

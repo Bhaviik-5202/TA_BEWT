@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P12</title>
+  </head>
+  <body>
+    <h2>Student Form</h2>
+
+    <form onsubmit="return validateForm();">
+      <input type="text" id="name" placeholder="Enter Name" />
+      <br /><br />
+
+      <input type="text" id="mobile" placeholder="Enter Mobile Number" />
+      <br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function validateForm() {
+        let name = document.getElementById("name").value;
+        let mobile = document.getElementById("mobile").value;
+
+        if (name == "") {
+          alert("Please enter name");
+          return false;
+        }
+
+        if (mobile.length != 10 || isNaN(mobile)) {
+          alert("Enter valid 10 digit mobile number");
+          return false;
+        }
+
+        alert("Form Submitted Successfully");
+        return true;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P11</title>
+  </head>
+  <body>
+    <button id="btn">Click Me</button>
+    <br />
+    <br />
+
+    <input type="text" id="txt" placeholder="Press any key" />
+
+    <script>
+      document.getElementById("btn").onclick = function () {
+        alert("Mouse Click Event");
+      };
+
+      document.getElementById("txt").onkeydown = function () {
+        alert("Keyboard Event");
+      };
+    </script>
+  </body>
+</html>

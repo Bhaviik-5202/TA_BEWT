@@ -1,0 +1,20 @@
+{
+  "name": "lab-09-express-routing-params",
+  "version": "1.0.0",
+  "description": "Lab 09 - Route Handlers, Route Parameters and Query Parameters in ExpressJS",
+  "main": "P1.js",
+  "scripts": {
+    "p1": "node P1.js",
+    "p2": "node P2.js",
+    "p3": "node P3.js",
+    "p4": "node P4.js",
+    "p5": "node P5.js",
+    "p6": "node P6.js",
+    "p7": "node P7.js",
+    "p8": "node P8.js",
+    "test": "node --test verify.test.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}

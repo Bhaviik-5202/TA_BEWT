@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P13</title>
+  </head>
+  <body>
+    <script>
+      function calculate(a, b, callback) {
+        let sum = a + b;
+        callback(sum);
+      }
+      function displayResult(result) {
+        console.log("Sum = " + result);
+      }
+
+      var num1 = parseInt(prompt("Enter first number: "));
+      var num2 = parseInt(prompt("Enter second number: "));
+
+      calculate(num1, num2, displayResult);
+    </script>
+  </body>
+</html>

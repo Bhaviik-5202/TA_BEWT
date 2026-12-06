@@ -1,0 +1,16 @@
+{
+  "name": "lab-11-express-mongodb-crud",
+  "version": "1.0.0",
+  "description": "Lab 11 - RESTful CRUD API using NodeJS, Express and MongoDB",
+  "main": "P1.js",
+  "scripts": {
+    "p1": "node P1.js",
+    "p2": "node P2.js",
+    "p3": "node P3.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^8.24.12"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "lab-08-express",
+  "version": "1.0.0",
+  "description": "Lab 8 - Express server with basic routing",
+  "main": "P1.js",
+  "scripts": {
+    "p1": "node P1.js",
+    "p2": "node P2.js",
+    "p3": "node P3.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}

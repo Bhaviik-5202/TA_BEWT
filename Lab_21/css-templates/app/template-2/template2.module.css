@@ -1,0 +1,78 @@
+.saasShell {
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 16px;
+  padding: 2.5rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.badge {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-size: 2.1rem;
+  color: #064e3b;
+}
+
+.hero p {
+  color: #047857;
+  margin-top: 0.5rem;
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.tier {
+  background: #ffffff;
+  border: 1px solid #d1fae5;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.featured {
+  border: 2px solid #059669;
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.14);
+}
+
+.price {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #065f46;
+  margin: 0.75rem 0;
+}
+
+.features {
+  list-style: none;
+  color: #475569;
+  margin-bottom: 1.25rem;
+}
+
+.features li {
+  margin: 0.4rem 0;
+}
+
+.cta {
+  background: #059669;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}

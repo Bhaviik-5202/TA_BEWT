@@ -1,0 +1,515 @@
+BACKEND WEB TECHNOLOGY – LAB 03 PRACTICE NPM CLI COMMANDS
+================================
+
+Course: 2501CS402 – Backend Web Technology Lab: 03 Topic: Practice NPM
+CLI Commands
+
+PURPOSE
+
+This lab explains how to create a Node.js project and manage packages
+using NPM (Node Package Manager) from the terminal.
+
+IMPORTANT TERMS
+
+1.  Node.js: A JavaScript runtime used to execute JavaScript outside a
+    web browser.
+
+2.  NPM: NPM stands for Node Package Manager. It is installed with
+    Node.js and is used to install, update, remove and manage JavaScript
+    packages.
+
+3.  Package: A reusable piece of code that can be added to a project.
+
+4.  Local package: A package installed inside the current project. It is
+    stored in the project’s node_modules folder.
+
+5.  Global package: A package installed for use from different projects
+    on the computer.
+
+6.  package.json: A project information file that stores details such as
+    the project name, version, scripts and package dependencies.
+
+7.  node_modules: The folder where NPM stores packages installed for a
+    project.
+
+8.  package-lock.json: A file created by NPM to record the exact
+    dependency versions installed. It helps maintain consistent
+    installations.
+
+  -------------------------------------------------------------
+  PRACTICAL 1
+  Create a new folder npm-lab-1 and initialize a Node project
+  using NPM.
+  -------------------------------------------------------------
+
+STEP 1: Open the VS Code terminal or PowerShell.
+
+STEP 2: Create a folder:
+
+    mkdir npm-lab-1
+
+STEP 3: Move into the folder:
+
+    cd npm-lab-1
+
+STEP 4: Initialize the Node.js project:
+
+    npm init
+
+NPM asks questions such as: - package name - version - description -
+entry point - test command - git repository - keywords - author -
+license
+
+Press Enter to accept the suggested values. Confirm the details when
+asked.
+
+RESULT: A package.json file is created in the npm-lab-1 folder.
+
+You can check the files using:
+
+    dir
+
+  -----------------------------------
+  PRACTICAL 2
+  Compare npm init and npm init -y.
+  -----------------------------------
+
+COMMAND 1:
+
+    npm init
+
+Purpose: - Starts the project initialization process. - Asks the user
+questions about project details. - Allows the user to enter or change
+the values. - Creates package.json after confirmation.
+
+COMMAND 2:
+
+    npm init -y
+
+Purpose: - Initializes the project automatically. - Accepts all default
+values. - Does not ask the initialization questions. - Creates
+package.json quickly.
+
+DIFFERENCE:
+
+Property npm init npm init -y
+
+Questions Asks questions Skips questions User input Can be entered Uses
+default values Speed More interactive Faster package.json Created
+Created
+
+NOTE: The -y option means “yes” to the default answers.
+
+  -------------------------------------------
+  PRACTICAL 3
+  Install the package named cors using NPM.
+  -------------------------------------------
+
+COMMAND:
+
+    npm install cors
+
+SHORT COMMAND:
+
+    npm i cors
+
+PURPOSE: - Installs the cors package in the current project. - Adds cors
+to the dependencies section of package.json. - Downloads the package
+into node_modules. - Updates package-lock.json.
+
+VERIFY INSTALLATION:
+
+    npm list cors
+
+EXPECTED RESULT: The installed cors package and its version are
+displayed in the terminal.
+
+NOTE: CORS stands for Cross-Origin Resource Sharing. It allows a server
+to specify which origins are permitted to access its resources from a
+browser.
+
+  -------------------------------------------------------
+  PRACTICAL 4
+  Install the package named nodemon globally using NPM.
+  -------------------------------------------------------
+
+COMMAND:
+
+    npm install -g nodemon
+
+SHORT COMMAND:
+
+    npm i -g nodemon
+
+PURPOSE: - Installs nodemon globally on the computer. - The -g option
+means global installation. - Nodemon automatically restarts a Node.js
+application when it detects changes in the source files.
+
+CHECK THE VERSION:
+
+    nodemon --version
+
+LIST GLOBAL PACKAGES:
+
+    npm list -g --depth=0
+
+NOTE: A global package is not installed inside the current project’s
+node_modules folder. It can be used from different project folders.
+
+  ----------------------------------------------------------
+  PRACTICAL 5
+  Install the express package with version 4.21.1 locally.
+  ----------------------------------------------------------
+
+COMMAND:
+
+    npm install express@4.21.1
+
+SHORT COMMAND:
+
+    npm i express@4.21.1
+
+PURPOSE: - Installs Express version 4.21.1 in the current project. -
+Saves Express under dependencies in package.json. - Downloads the
+package into node_modules.
+
+VERIFY THE INSTALLED VERSION:
+
+    npm list express
+
+EXPECTED RESULT: The terminal displays express@4.21.1.
+
+NOTE: Express is a Node.js web framework used to create web servers and
+APIs. The @ symbol is used to specify a package version.
+
+  ---------------------------------------------------------
+  PRACTICAL 6
+  Update the previously installed old version of express.
+  ---------------------------------------------------------
+
+To update Express to the latest version allowed by the version range in
+package.json, use:
+
+    npm update express
+
+To check the installed version:
+
+    npm list express
+
+To see outdated packages:
+
+    npm outdated
+
+IMPORTANT: If package.json specifies an exact version such as “4.21.1”,
+npm update will not normally move beyond that exact version. To install
+a different version explicitly, use:
+
+    npm install express@latest
+
+This changes the version specification in package.json and installs the
+latest published Express version.
+
+For this practical, use npm update express when the intention is to
+update the previously installed package according to its package.json
+version range.
+
+  ----------------------------------------------------------------
+  PRACTICAL 7
+  Uninstall all packages that are locally installed in this lab.
+  ----------------------------------------------------------------
+
+To remove the local packages installed in this lab, run:
+
+    npm uninstall cors express
+
+SHORT COMMAND:
+
+    npm un cors express
+
+PURPOSE: - Removes cors and express from the current project. - Removes
+them from package.json dependencies. - Updates package-lock.json. -
+Removes their installed package files when no longer required.
+
+CHECK THE RESULT:
+
+    npm list --depth=0
+
+NOTE: Do not use npm uninstall -g for local packages. The -g option is
+used for global packages.
+
+If you have installed other local packages in this project, include
+their names in the npm uninstall command as well.
+
+  ---------------------------------------------------
+  PRACTICAL 8
+  Uninstall the globally installed nodemon package.
+  ---------------------------------------------------
+
+COMMAND:
+
+    npm uninstall -g nodemon
+
+SHORT COMMAND:
+
+    npm un -g nodemon
+
+PURPOSE: - Removes nodemon from the global NPM installation. - The -g
+option specifies global package removal.
+
+VERIFY:
+
+    npm list -g --depth=0
+
+You can also check:
+
+    nodemon --version
+
+After successful uninstallation, the nodemon command may no longer be
+recognized by the terminal.
+
+  -----------------------------------------------------------
+  PRACTICAL 9
+  Practice installing multiple packages using package.json.
+  -----------------------------------------------------------
+
+STEP 1: Create and open a project folder:
+
+    mkdir multiple-packages
+    cd multiple-packages
+
+STEP 2: Initialize the project:
+
+    npm init -y
+
+STEP 3: Install multiple packages:
+
+    npm install express cors mongoose
+
+PURPOSE: - Installs Express, CORS and Mongoose in one command. - Adds
+all three packages to package.json dependencies. - Downloads the
+packages into node_modules. - Updates package-lock.json.
+
+STEP 4: Open package.json.
+
+It will contain a dependencies section similar to this:
+
+    "dependencies": {
+      "cors": "...",
+      "express": "...",
+      "mongoose": "..."
+    }
+
+The exact version numbers may differ depending on the versions
+installed.
+
+STEP 5: List installed packages:
+
+    npm list --depth=0
+
+STEP 6: Install packages again from package.json when required:
+
+    npm install
+
+NPM reads package.json and package-lock.json and installs the required
+project dependencies.
+
+IMPORTANT: You do not need to install every package separately. Multiple
+package names can be written in one npm install command.
+
+  ----------------------------------------
+  PRACTICAL 10
+  Write a detailed note on package.json.
+  ----------------------------------------
+
+WHAT IS package.json?
+
+package.json is an important configuration file in a Node.js project. It
+stores project information and lists the packages required by the
+project.
+
+HOW TO CREATE IT?
+
+    npm init
+
+OR
+
+    npm init -y
+
+EXAMPLE package.json:
+
+    {
+      "name": "npm-lab-1",
+      "version": "1.0.0",
+      "description": "NPM practice project",
+      "main": "index.js",
+      "scripts": {
+        "start": "node index.js"
+      },
+      "author": "Student",
+      "license": "ISC",
+      "dependencies": {
+        "express": "^4.21.1",
+        "cors": "^2.8.5"
+      }
+    }
+
+IMPORTANT FIELDS:
+
+1.  name: Defines the project or package name.
+
+2.  version: Defines the current project version.
+
+3.  description: Gives a short description of the project.
+
+4.  main: Specifies the main entry file of the package.
+
+5.  scripts: Stores commands that can be executed using npm run.
+
+6.  author: Specifies the project author.
+
+7.  license: Specifies the project’s license.
+
+8.  dependencies: Lists packages required by the application at runtime.
+
+9.  devDependencies: Lists packages mainly required during development
+    and testing.
+
+EXAMPLE OF A SCRIPT:
+
+    "scripts": {
+      "start": "node index.js"
+    }
+
+Run the script using:
+
+    npm start
+
+EXAMPLE OF INSTALLING A DEVELOPMENT PACKAGE:
+
+    npm install nodemon --save-dev
+
+This adds nodemon under devDependencies in package.json.
+
+WHY IS package.json IMPORTANT?
+
+-   Stores project information.
+-   Keeps a record of required packages.
+-   Helps install project dependencies using npm install.
+-   Stores useful project scripts.
+-   Makes project setup easier on another computer.
+-   Helps manage package versions.
+
+package.json vs package-lock.json:
+
+package.json: - Stores project details and dependency version ranges. -
+Can contain scripts and project configuration.
+
+package-lock.json: - Records the exact installed dependency versions. -
+Records dependency information. - Helps reproduce consistent
+installations.
+
+  --------------------------
+  PRACTICAL 11
+  List all local packages.
+  --------------------------
+
+COMMAND:
+
+    npm list
+
+This displays the installed local packages and their dependency tree.
+
+To display only top-level local packages:
+
+    npm list --depth=0
+
+To list global packages:
+
+    npm list -g --depth=0
+
+DIFFERENCE: - npm list –depth=0: Lists top-level packages installed in
+the current project. - npm list -g –depth=0: Lists top-level packages
+installed globally.
+
+  -----------------------------------------
+  IMPORTANT NPM COMMANDS – QUICK REVISION
+  -----------------------------------------
+
+Command Purpose
+
+npm init Initialize a project npm init -y Initialize with default values
+npm install package-name Install a local package npm i package-name
+Short form of npm install npm install -g package-name Install a global
+package npm install express@4.21.1 Install a specific version npm update
+package-name Update a package npm install package@latest Install the
+latest version npm uninstall package-name Remove a local package npm
+uninstall -g package-name Remove a global package npm list List local
+packages npm list –depth=0 List top-level local packages npm list -g
+–depth=0 List top-level global packages npm outdated Show outdated
+packages npm install Install dependencies from package files npm
+–version Display NPM version node –version Display Node.js version
+
+  -----------------------
+  IMPORTANT DIFFERENCES
+  -----------------------
+
+LOCAL INSTALLATION: - Uses: npm install package-name - Package is
+installed in the current project. - Package files are stored in
+node_modules. - Dependency is recorded in package.json.
+
+GLOBAL INSTALLATION: - Uses: npm install -g package-name - Package is
+installed for global use on the computer. - The -g option means
+global. - Commonly used for command-line tools.
+
+DEPENDENCIES: Packages required by the application when it runs.
+
+DEVDEPENDENCIES: Packages mainly required during development, testing or
+building.
+
+  ------------------------------
+  SUGGESTED PRACTICAL WORKFLOW
+  ------------------------------
+
+Use the following commands in order to practise the main tasks:
+
+    mkdir npm-lab-1
+    cd npm-lab-1
+    npm init -y
+    npm install cors
+    npm install -g nodemon
+    npm install express@4.21.1
+    npm list --depth=0
+    npm update express
+    npm outdated
+    npm uninstall cors express
+    npm uninstall -g nodemon
+    npm list --depth=0
+    npm list -g --depth=0
+
+For Practical 9, use a separate folder:
+
+    mkdir multiple-packages
+    cd multiple-packages
+    npm init -y
+    npm install express cors mongoose
+    npm list --depth=0
+
+For Practical 10, open and study the package.json file created in the
+project folder.
+
+  ---------------
+  FINAL SUMMARY
+  ---------------
+
+-   NPM is used to manage Node.js packages.
+-   npm init creates a Node.js project configuration file.
+-   npm install installs packages.
+-   -g is used for global installation.
+-   npm update updates packages according to the package version range.
+-   npm uninstall removes packages.
+-   package.json stores project details and dependencies.
+-   package-lock.json records exact installed dependency versions.
+-   node_modules stores installed packages.
+-   npm list displays installed packages.
+
+END OF LAB 03

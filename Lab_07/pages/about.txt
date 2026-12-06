@@ -1,0 +1,3 @@
+About Page
+Welcome to the Backend Web Technology Lab 7 About page.
+This content is served from pages/about.txt using Node.js http and fs modules.

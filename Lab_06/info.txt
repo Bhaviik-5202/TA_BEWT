@@ -1,0 +1,2 @@
+Hello from info.txt!
+This file is read synchronously using fs.readFileSync().
